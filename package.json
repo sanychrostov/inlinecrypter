@@ -1,0 +1,53 @@
+{
+	"name": "inlinecrypter",
+	"displayName": "Inline Crypter",
+	"description": "Provides encryption/decryption of selected text using the AES-256-GCM.",
+	"version": "0.1.19",
+	"publisher": "sanychrostov",
+	"license": "GPL",
+	"homepage": "https://github.com/sanychrostov/inlinecrypter",
+	"repository": { "type": "git", "url": "https://github.com/sanychrostov/inlinecrypter.git" },
+	"engines": { "vscode": "^1.100.0" },
+	"keywords": [ "vscode", "text", "plaintext", "security", "safety", "cryptography", "encryption", "decryption", "cipher" ],
+	"categories": [ "Other", "Snippets" ],
+	"main": "./extension.js",
+	"l10n": "./l10n",
+	"activationEvents": [
+		"onCommand:inlineCrypter.textEncrypt",
+		"onCommand:inlineCrypter.textDecrypt"
+	],
+	"contributes": {
+		"commands": [
+			{ "command": "inlineCrypter.textEncrypt", "title": "%inlineCrypterEncryptCommandTitle%" },
+			{ "command": "inlineCrypter.textDecrypt", "title": "%inlineCrypterDecryptCommandTitle%" }
+		],
+		"menus": {
+			"editor/context": [
+				{ "when": "editorTextFocus && editorHasSelection", "submenu": "inlineCrypterSubmenu", "group": "1_inlinecrypter" }
+			],
+			"inlineCrypterSubmenu": [
+				{ "when": "editorTextFocus && editorHasSelection", "command": "inlineCrypter.textEncrypt" },
+				{ "when": "editorTextFocus && editorHasSelection", "command": "inlineCrypter.textDecrypt" }
+			]
+		},
+		"submenus": [
+			{ "id": "inlineCrypterSubmenu", "label": "%inlineCrypterSubmenuLabel%" }
+		],
+		"keybindings": [
+			{ "command": "inlineCrypter.textEncrypt", "key": "ctrl+alt+e", "when": "editorTextFocus && editorHasSelection" },
+			{ "command": "inlineCrypter.textDecrypt", "key": "ctrl+alt+d", "when": "editorTextFocus && editorHasSelection" }
+		],
+		"configuration": [
+			{
+				"title": "Inline Crypter Configuration",
+				"order": 1,
+				"properties": {
+					"inlineCrypter.confirmationProperty": { "type": "boolean", "title": "Password Confirmation", "description": "%inlineCrypterConfirmationDescription%", "default": true }
+				}
+			}
+		]
+	},
+	"scripts": {},
+	"devDependencies": {},
+	"dependencies": {}
+}

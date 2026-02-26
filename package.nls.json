@@ -1,0 +1,6 @@
+{
+	"inlineCrypterSubmenuLabel": "Inline Crypter",
+	"inlineCrypterEncryptCommandTitle": "Encrypt selected text",
+	"inlineCrypterDecryptCommandTitle": "Decrypt selected text",
+	"inlineCrypterConfirmationDescription": "Require password confirmation on encryption"
+}

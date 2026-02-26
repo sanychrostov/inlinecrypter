@@ -1,0 +1,6 @@
+{
+	"inlineCrypterSubmenuLabel": "Шифрование",
+	"inlineCrypterEncryptCommandTitle": "Зашифровать выделенный текст",
+	"inlineCrypterDecryptCommandTitle": "Расшифровать выделенный текст",
+	"inlineCrypterConfirmationDescription": "Требовать подтверждение ключа при шифровании текста"
+}
